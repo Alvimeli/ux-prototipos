@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantalla Mercado Fondo - Ficha técnica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, sans-serif;
+      background: #ffffff;
+      color: #282834;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :root {
+      --color-text-primary:   #282834;
+      --color-text-secondary: #646587;
+      --color-text-accent:    #434CE4;
+      --color-bg-surface:     #F5F5FA;
+      --color-border:         #E8E8F0;
+      --color-divider:        #D6D6E0;
+      --card-radius:          16px;
+      --card-shadow:          none;
+      --card-pad:             24px;
+    }
+
+    /* ─── Layout wrapper ─── */
+    .page { min-height: 100vh; background: #ffffff; }
+
+    .content {
+      max-width: 1144px;
+      margin: 0 auto;
+      padding: 48px 0 80px;
+    }
+
+    /* ─── Header ─── */
+    .hdr {
+      display: flex;
+      gap: 32px;
+      align-items: flex-end;
+      padding: 0 0 88px;
+      margin-bottom: 0;
+    }
+
+    .hdr-divider {
+      width: 1px;
+      align-self: stretch;
+      background: var(--color-divider);
+      flex-shrink: 0;
+    }
+
+    .hdr-col { display: flex; flex-direction: column; gap: 6px; }
+    .hdr-text { display: flex; flex-direction: column; gap: 6px; }
+    .hdr-col--left   { flex: 1 1 320px; }
+    .hdr-col--center { flex: 1 1 220px; justify-content: flex-end; }
+    .hdr-col--right  { flex: 1 1 200px; }
+
+
+    /* MP logo box */
+    .mp-box {
+      width: 48px; height: 48px;
+      background: #FFE600;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .mp-box img { width: 32px; height: 32px; display: block; }
+
+    /* Bind logo */
+    .bind-logo {
+      position: relative;
+      width: 99px; height: 32px;
+      flex-shrink: 0;
+    }
+    .bind-logo .b-icon {
+      position: absolute; left: 0; top: 0;
+      width: 32%; height: 100%;
+      object-fit: contain; object-position: left center;
+    }
+    .bind-logo .b-text {
+      position: absolute; left: 36%; top: 17.71%; right: 0; bottom: 17.71%;
+      object-fit: contain; object-position: left center;
+    }
+
+    .hdr-name {
+      font-size: 15px; font-weight: 700; line-height: 20px;
+      color: var(--color-text-primary);
+    }
+    .hdr-meta {
+      font-size: 12px; font-weight: 400; line-height: 16px;
+      color: var(--color-text-secondary);
+    }
+
+    /* ─── Section description ─── */
+    .sec-desc { margin-bottom: 24px; }
+
+    .sec-desc__title {
+      font-size: 20px; font-weight: 700; line-height: 24px;
+      color: var(--color-text-primary);
+      margin-bottom: 16px;
+    }
+
+    .sec-desc__p {
+      font-size: 14px; font-weight: 400; line-height: 20px;
+      color: var(--color-text-primary);
+    }
+    .sec-desc__p + .sec-desc__p { margin-top: 12px; }
+
+    /* ─── Cards grid ─── */
+    .cards-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      flex: 1;
+      background: #ffffff;
+      border-radius: var(--card-radius);
+      border: 1px solid var(--color-border);
+      padding: var(--card-pad);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card__title {
+      font-size: 18px; font-weight: 700; line-height: 22px;
+      color: var(--color-text-primary);
+      margin-bottom: 32px;
+    }
+
+    /* Card 1 — KV grid */
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+    }
+    .kv-grid > div { padding: 12px 0; }
+    .kv-full { grid-column: 1 / -1; }
+    .kv-full .kv-label { max-width: 260px; }
+
+    .kv-label {
+      font-size: 11px; font-weight: 400; line-height: 15px;
+      color: var(--color-text-secondary);
+      margin-bottom: 2px;
+    }
+    .kv-val {
+      font-size: 13px; font-weight: 600; line-height: 18px;
+      color: var(--color-text-primary);
+    }
+    a.kv-val {
+      color: var(--color-text-accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.kv-val:hover { text-decoration: underline; }
+
+    /* Cards 2 & 4 — table */
+    .dtable {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .dtable thead th {
+      font-size: 12px; font-weight: 400; line-height: 16px;
+      color: var(--color-text-secondary);
+      background: #ffffff;
+      padding: 16px 0;
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .dtable thead th:last-child { text-align: right; }
+    .dtable tbody tr { border-top: 1px solid var(--color-border); }
+    .dtable tbody td {
+      font-size: 13px; font-weight: 400; line-height: 18px;
+      color: var(--color-text-primary);
+      padding: 16px 0;
+    }
+    .dtable tbody td:last-child {
+      text-align: right; font-weight: 600; white-space: nowrap;
+    }
+    .table-note {
+      margin-top: 12px;
+      font-size: 11px; line-height: 15px;
+      color: var(--color-text-secondary);
+    }
+    .table-note div + div { margin-top: 2px; }
+
+    /* Card 3 — donut */
+    .donut-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+      align-items: center;
+    }
+    .donut-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-svg { flex-shrink: 0; display: block; }
+    .donut-seg { transition: stroke-dasharray 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    .comp-list { flex: 1; display: flex; flex-direction: column; }
+    .comp-row  { display: flex; align-items: center; gap: 8px; padding: 12px 0; }
+    .comp-dot  { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .comp-name { flex: 1; font-size: 12px; font-weight: 400; line-height: 16px; color: var(--color-text-primary); }
+    .comp-pct  { font-size: 12px; font-weight: 600; line-height: 16px; color: var(--color-text-primary); }
+
+    /* Card 5 — bar chart */
+    .bar-list { display: flex; flex-direction: column; }
+    .bar-item {
+      display: grid;
+      grid-template-columns: 185px 1fr 110px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+    }
+    .bar-item:last-child { border-bottom: none; }
+    .bar-item__lbl {
+      font-size: 11px; font-weight: 400;
+      color: var(--color-text-secondary);
+      text-align: left;
+    }
+    .bar-item__track {
+      height: 7px;
+      background: var(--color-bg-surface);
+      border-radius: 4px; overflow: hidden;
+    }
+    .bar-item__fill { height: 100%; background: var(--color-text-accent); border-radius: 4px; }
+    .bar-item__val { font-size: 11px; color: var(--color-text-primary); }
+
+    /* Card 6 — line chart */
+    .line-chart-box {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+    }
+    .line-chart-box svg {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Tooltip */
+    .chart-tooltip {
+      position: absolute;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 4px rgba(40,40,52,0.2);
+      padding: 8px 10px;
+      pointer-events: none;
+      display: none;
+      transform: translate(-50%, calc(-100% - 14px));
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .chart-tooltip.is-visible { display: block; }
+    .chart-tooltip::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 9px; height: 9px;
+      background: #fff;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .chart-tooltip__value {
+      font-size: 14px; font-weight: 700; line-height: 18px;
+      color: var(--color-text-primary);
+    }
+    .chart-tooltip__date {
+      font-size: 10px; line-height: 14px;
+      color: var(--color-text-secondary);
+    }
+
+    /* ─── Footer ─── */
+    .page-footer {
+      margin-top: 84px;
+      display: flex; flex-direction: column;
+      gap: 32px;
+      padding-bottom: 32px;
+    }
+    .footer-links { display: flex; gap: 32px; }
+    .textlink {
+      font-size: 12px; font-weight: 600;
+      color: var(--color-text-accent);
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .textlink:hover { text-decoration: underline; }
+    .legal {
+      font-size: 10px; font-weight: 400; line-height: 14px;
+      color: var(--color-text-secondary);
+      font-feature-settings: "case";
+    }
+
+    /* ─── Responsive ─── */
+
+    /* Side padding once viewport < content width */
+    @media (max-width: 1308px) {
+      .content { padding-left: 24px; padding-right: 24px; }
+      .sticky-nav__inner { padding-left: 24px; padding-right: 24px; }
+    }
+
+    /* Tablet — ~768px to ~1024px */
+    @media (max-width: 1024px) {
+      /* Header: columns wrap to next row */
+      .hdr {
+        flex-wrap: wrap;
+        gap: 20px 32px;
+      }
+      .hdr-col--left   { flex: 1 1 280px; }
+      .hdr-col--center { flex: 1 1 200px; }
+      .hdr-divider     { display: none; }
+      .hdr-col--right  { flex: 1 1 200px; } /* era 0 0 auto — ahora wrappea correctamente con Bind */
+
+      /* KV: reducir gap para que respire en card más angosta */
+      .kv-grid { gap: 0 16px; }
+
+      .card__title { font-size: 16px; }
+    }
+
+    /* Mid — cards a columna única antes de que el contenido se achate */
+    @media (max-width: 800px) {
+      .cards-row { flex-direction: column; }
+      .line-chart-box { min-height: 260px; }
+    }
+
+    /* Mobile — < 680px: single column */
+    @media (max-width: 680px) {
+      .content { padding: 24px 16px 48px; }
+
+      /* Header stacked */
+      .hdr {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px 0 32px;
+        margin-bottom: 0;
+      }
+      .hdr-col--left,
+      .hdr-col--center,
+      .hdr-col--right { flex: none; width: 100%; }
+      .hdr-divider { display: none; }
+
+      /* Cards single column */
+      .cards-row { flex-direction: column; }
+
+      /* KV single column */
+      .kv-grid { grid-template-columns: 1fr; gap: 14px; }
+      .kv-full { grid-column: 1; }
+
+      /* Bar chart: label fijo + barra flexible, valor oculto */
+      .bar-item {
+        grid-template-columns: 120px 1fr;
+        gap: 8px;
+      }
+      .bar-item__lbl { text-align: left; }
+      .bar-item__val { display: none; }
+
+      /* Donut: stackear SVG arriba, leyenda abajo */
+      .donut-wrap { grid-template-columns: 1fr; gap: 20px 0; }
+      .donut-col  { justify-content: flex-start; }
+
+      /* Line chart: altura mínima para que no colapse */
+      .line-chart-box { min-height: 200px; }
+
+      /* Description text */
+      .sec-desc__title { font-size: 18px; }
+      .sec-desc__p { font-size: 13px; }
+
+      /* Footer */
+      .page-footer { margin-top: 48px; }
+      .footer-links { flex-direction: column; gap: 16px; }
+    }
+
+    /* ─── Sticky navbar ─── */
+    .sticky-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid #D0D4E6;
+      transform: translateY(-100%);
+      transition: transform 0.25s ease;
+    }
+    .sticky-nav.is-visible { transform: translateY(0); }
+
+    .sticky-nav__inner {
+      max-width: 1144px;
+      margin: 0 auto;
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .sticky-nav__mp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFE600;
+      border-radius: 20px;
+      padding: 12px;
+      flex-shrink: 0;
+    }
+    .sticky-nav__mp img.mp-icon { width: 32px; height: 32px; display: block; }
+    .sticky-nav__mp img.mp-text { height: 22.5px; width: 52px; display: block; }
+
+    .sticky-nav__bind {
+      position: relative;
+      width: 99px; height: 32px;
+      flex-shrink: 0;
+    }
+    .sticky-nav__bind .b-icon {
+      position: absolute; left: 0; top: 0;
+      width: 32%; height: 100%;
+      object-fit: contain; object-position: left center;
+    }
+    .sticky-nav__bind .b-text {
+      position: absolute; left: 36%; top: 17.71%; right: 0; bottom: 17.71%;
+      object-fit: contain; object-position: left center;
+    }
+
+    .sticky-nav__divider {
+      width: 1px;
+      height: 20px;
+      background: var(--color-divider);
+      flex-shrink: 0;
+    }
+
+    .sticky-nav__label {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 18px;
+      color: var(--color-text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Sticky navbar ─── -->
+  <nav class="sticky-nav" id="sticky-nav">
+    <div class="sticky-nav__inner">
+      <div class="sticky-nav__mp">
+        <img src="../assets/mp-logo.svg" alt="" class="mp-icon">
+        <img src="../assets/mp-text.svg" alt="mercado pago" class="mp-text">
+      </div>
+      <div class="sticky-nav__bind">
+        <img src="../assets/bind-icon.svg" alt="" class="b-icon">
+        <img src="../assets/bind-text.svg" alt="bind" class="b-text">
+      </div>
+      <div class="sticky-nav__divider"></div>
+      <span class="sticky-nav__label">Reporte Mercado Fondo · Marzo de 2026</span>
+    </div>
+  </nav>
+
+  <div class="page">
+    <div class="content">
+
+      <!-- ─── Header ─── -->
+      <header class="hdr">
+
+        <!-- Left: Mercado Pago Asset Management -->
+        <div class="hdr-col hdr-col--left">
+          <div class="mp-box">
+            <img src="../assets/mp-logo.svg" alt="Mercado Pago" width="32" height="32">
+          </div>
+          <div class="hdr-text">
+            <div class="hdr-name">Mercado Pago Asset Management S.A.</div>
+            <div class="hdr-meta">Sociedad Gerente · Registro N° 68</div>
+          </div>
+        </div>
+
+        <div class="hdr-divider"></div>
+
+        <!-- Center: Fund name -->
+        <div class="hdr-col hdr-col--center">
+          <div class="hdr-name">Mercado fondo</div>
+          <div class="hdr-meta">Fecha de Reporte · 9 de Marzo de 2026</div>
+        </div>
+
+        <div class="hdr-divider"></div>
+
+        <!-- Right: Banco Industrial / Bind -->
+        <div class="hdr-col hdr-col--right">
+          <div class="bind-logo">
+            <img src="../assets/bind-icon.svg" alt="" class="b-icon">
+            <img src="../assets/bind-text.svg" alt="bind" class="b-text">
+          </div>
+          <div class="hdr-text">
+            <div class="hdr-name">Banco Industrial S.A.</div>
+            <div class="hdr-meta">Sociedad Depositante · Registro N° 19</div>
+          </div>
+        </div>
+
+      </header>
+
+      <!-- ─── Descripción del Fondo ─── -->
+      <div class="sec-desc">
+        <h2 class="sec-desc__title">Acerca de Mercado Fondo</h2>
+        <p class="sec-desc__p">"Mercado" Fondo es un fondo común de inversión de Mercado de Dinero (Money Market) del tipo "Clásico" en pesos, diseñado para generar rendimientos diarios, invirtiendo el 100% de su patrimonio en instrumentos de elevada liquidez y bajo riesgo.</p>
+        <p class="sec-desc__p">Su objetivo principal es minimizar la volatilidad y permitir la disposición del dinero en el acto, por lo que invierte exclusivamente en activos de disponibilidad inmediata como depósitos a la vista, cuentas remuneradas en entidades financieras y plazos fijos. Al tratarse de un fondo de riesgo bajo, busca ofrecer una alternativa estable para la gestión del dinero diario, aunque se debe considerar que los rendimientos pueden variar según las tasas del mercado.</p>
+      </div>
+
+      <!-- ─── Row 1: Aplicación + Rendimiento histórico ─── -->
+      <div class="cards-row">
+
+        <!-- Card 1: Aplicación -->
+        <div class="card">
+          <h3 class="card__title">Características del fondo</h3>
+          <div class="kv-grid">
+            <div>
+              <div class="kv-label">Patrimonio neto:</div>
+              <div class="kv-val">$ 85.000.000.000</div>
+            </div>
+            <div>
+              <div class="kv-label">Moneda del FCI:</div>
+              <div class="kv-val">Pesos Argentinos</div>
+            </div>
+            <div>
+              <div class="kv-label">Monto mínimo de suscripción:</div>
+              <div class="kv-val">$ 100</div>
+            </div>
+            <div>
+              <div class="kv-label">Plazo de pago de rescates:</div>
+              <div class="kv-val">Inmediato</div>
+            </div>
+            <div>
+              <div class="kv-label">Clasificación:</div>
+              <div class="kv-val">FCI de Mercado de Dinero "Clásico"</div>
+            </div>
+            <div>
+              <div class="kv-label">Horizonte de inversión:</div>
+              <div class="kv-val">Corto plazo</div>
+            </div>
+            <div>
+              <div class="kv-label">Indicador de riesgo:</div>
+              <div class="kv-val">Bajo</div>
+            </div>
+            <div>
+              <div class="kv-label">Perfil de inversor:</div>
+              <div class="kv-val">Conservador</div>
+            </div>
+            <div>
+              <div class="kv-label">Identificación de los Auditores del FCI:</div>
+              <div class="kv-val">Pistrelli, Henry Martín y Asociados S.A.</div>
+            </div>
+            <div>
+              <div class="kv-label">Correo electrónico de contacto:</div>
+              <a href="mailto:infofci@mercadolibre.com" class="kv-val">infofci@mercadolibre.com</a>
+            </div>
+            <div class="kv-full">
+              <div class="kv-label">Calificación de Riesgo y Benchmark, de corresponder:</div>
+              <div class="kv-val">AAA</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Rendimiento histórico -->
+        <div class="card">
+          <h3 class="card__title">Rendimiento histórico</h3>
+          <table class="dtable">
+            <thead>
+              <tr>
+                <th>Valor cuota parte</th>
+                <th>Clase A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>7 días</td><td>+0,85%</td></tr>
+              <tr><td>1 mes</td><td>+3,2%</td></tr>
+              <tr><td>90 días</td><td>+9,5%</td></tr>
+              <tr><td>180 días</td><td>+21,0%</td></tr>
+              <tr><td>En el año</td><td>+18,7%</td></tr>
+              <tr><td>12 meses</td><td>+52,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div><!-- /row 1 -->
+
+      <!-- ─── Row 2: Composición + Honorarios ─── -->
+      <div class="cards-row">
+
+        <!-- Card 3: Composición del fondo -->
+        <div class="card">
+          <h3 class="card__title">Composición del fondo</h3>
+          <div class="donut-wrap">
+            <div class="donut-col">
+            <svg class="donut-svg" width="200" height="200" viewBox="0 0 200 200">
+              <g transform="rotate(-90 100 100)">
+                <!-- C=502.65, gap=16px arc, linecap=round (caps add 3.5px each end) -->
+                <!-- Disponibilidades 48% — start=0, len=210.5 -->
+                <circle class="donut-seg" cx="100" cy="100" r="80" fill="none" stroke="#434CE4" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="0 502.65" stroke-dashoffset="0"
+                  data-dash="210.5 292.2"/>
+                <!-- Operaciones a plazo 32% — start=226.5, offset=276.2, len=140.4 -->
+                <circle class="donut-seg" cx="100" cy="100" r="80" fill="none" stroke="#2CC9BF" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="0 502.65" stroke-dashoffset="276.2"
+                  data-dash="140.4 362.3"/>
+                <!-- Título de deuda 17% — start=382.9, offset=119.8, len=74.6 -->
+                <circle class="donut-seg" cx="100" cy="100" r="80" fill="none" stroke="#E040A8" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="0 502.65" stroke-dashoffset="119.8"
+                  data-dash="74.6 428.1"/>
+                <!-- Otros Activos/Pasivos 3% — start=473.5, offset=29.2, len=13.2 -->
+                <circle class="donut-seg" cx="100" cy="100" r="80" fill="none" stroke="#9C77E0" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="0 502.65" stroke-dashoffset="29.2"
+                  data-dash="13.2 489.5"/>
+              </g>
+            </svg>
+            </div><!-- /donut-col -->
+            <div class="comp-list">
+              <div class="comp-row">
+                <span class="comp-dot" style="background:#434CE4"></span>
+                <span class="comp-name">Disponibilidades</span>
+                <span class="comp-pct">48%</span>
+              </div>
+              <div class="comp-row">
+                <span class="comp-dot" style="background:#2CC9BF"></span>
+                <span class="comp-name">Operaciones a plazo</span>
+                <span class="comp-pct">32%</span>
+              </div>
+              <div class="comp-row">
+                <span class="comp-dot" style="background:#E040A8"></span>
+                <span class="comp-name">Título de deuda</span>
+                <span class="comp-pct">17%</span>
+              </div>
+              <div class="comp-row">
+                <span class="comp-dot" style="background:#9C77E0"></span>
+                <span class="comp-name">Otros Activos/Pasivos</span>
+                <span class="comp-pct">3%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Honorarios, gastos y comisiones -->
+        <div class="card">
+          <h3 class="card__title">Honorarios, gastos y comisiones</h3>
+          <table class="dtable">
+            <thead>
+              <tr>
+                <th>Concepto</th>
+                <th>Clase A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Honorarios Sociedad Gerente y Depositaria (*) (**)</td><td>1,20%</td></tr>
+              <tr><td>Comisiones suscripciones, de rescate y transferencias</td><td>0,00%</td></tr>
+              <tr><td>Honorarios de éxito</td><td>0,00%</td></tr>
+              <tr><td>Gastos ordinarios de gestión (promedio últimos 3 meses)</td><td>0,30%</td></tr>
+            </tbody>
+          </table>
+          <div class="table-note">
+            <div>(*) Los Honorarios de la Sociedad Depositaria incluyen IVA.</div>
+            <div>(**) Incluye la retribución de los Agentes de Colocación de las Cuotapartes</div>
+          </div>
+        </div>
+
+      </div><!-- /row 2 -->
+
+      <!-- ─── Row 3: Evolución del fondo + Principales tenencias ─── -->
+      <div class="cards-row">
+
+        <!-- Card 5: Evolución del fondo -->
+        <div class="card">
+          <h3 class="card__title">Evolución del fondo</h3>
+          <div class="line-chart-box">
+            <svg id="evolucion-svg" width="100%" height="100%" viewBox="0 0 574 340" preserveAspectRatio="xMidYMid meet">
+              <!-- Grid lines -->
+              <line x1="36" y1="10"  x2="574" y2="10"  stroke="#E8E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="36" y1="100" x2="574" y2="100" stroke="#E8E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="36" y1="190" x2="574" y2="190" stroke="#E8E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+              <line x1="36" y1="285" x2="574" y2="285" stroke="#E8E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+              <!-- Y labels -->
+              <text x="28" y="14"  text-anchor="end" font-size="11" font-family="Inter, sans-serif" fill="#646587">15</text>
+              <text x="28" y="104" text-anchor="end" font-size="11" font-family="Inter, sans-serif" fill="#646587">10</text>
+              <text x="28" y="194" text-anchor="end" font-size="11" font-family="Inter, sans-serif" fill="#646587">5</text>
+              <text x="28" y="289" text-anchor="end" font-size="11" font-family="Inter, sans-serif" fill="#646587">0</text>
+              <!-- Vertical indicator line (hidden by default) -->
+              <line id="chart-vline" x1="46" y1="10" x2="46" y2="285" stroke="#434CE4" stroke-width="1" stroke-dasharray="4,3" opacity="0" pointer-events="none"/>
+              <!-- Chart line -->
+              <polyline
+                id="chart-line"
+                points="46,281 87,264 128,250 169,224 210,220 251,207 292,206 333,203 374,184 415,157 456,100 497,76 538,30"
+                fill="none" stroke="#434CE4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+              <!-- Data point dots (default: hollow) -->
+              <circle cx="46"  cy="281" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="87"  cy="264" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="128" cy="250" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="169" cy="224" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="210" cy="220" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="251" cy="207" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="292" cy="206" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="333" cy="203" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="374" cy="184" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="415" cy="157" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="456" cy="100" r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="497" cy="76"  r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <circle cx="538" cy="30"  r="4" fill="white" stroke="#434CE4" stroke-width="2" class="chart-dot" pointer-events="none"/>
+              <!-- Active point indicator (hidden by default) -->
+              <circle id="chart-active-ring" cx="46" cy="281" r="8" fill="white" stroke="#434CE4" stroke-width="2" opacity="0" pointer-events="none"/>
+              <circle id="chart-active-dot"  cx="46" cy="281" r="4" fill="#282834" opacity="0" pointer-events="none"/>
+              <!-- X labels -->
+              <text x="46"  y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">mar</text><text x="46"  y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="87"  y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">abr</text><text x="87"  y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="128" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">may</text><text x="128" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="169" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">jun</text><text x="169" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="210" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">jul</text><text x="210" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="251" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">ago</text><text x="251" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="292" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">sep</text><text x="292" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="333" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">oct</text><text x="333" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="374" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">nov</text><text x="374" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="415" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">dic</text><text x="415" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2025</text>
+              <text x="456" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">ene</text><text x="456" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2026</text>
+              <text x="497" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">feb</text><text x="497" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2026</text>
+              <text x="538" y="305" text-anchor="middle" font-size="10" font-family="Inter, sans-serif" fill="#646587">mar</text><text x="538" y="318" text-anchor="middle" font-size="9" font-family="Inter, sans-serif" fill="#B0B0C8">2026</text>
+              <!-- Invisible hit area (on top) -->
+              <rect id="chart-hit" x="36" y="0" width="502" height="295" fill="transparent" style="cursor:crosshair"/>
+            </svg>
+            <!-- HTML tooltip -->
+            <div id="chart-tooltip" class="chart-tooltip">
+              <div class="chart-tooltip__value"></div>
+              <div class="chart-tooltip__date"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6: Principales tenencias -->
+        <div class="card">
+          <h3 class="card__title">Principales tenencias</h3>
+          <div class="bar-list">
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Bco Cinco</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:100%"></div></div>
+              <span class="bar-item__val">663221383</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Rem Bco siete</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:17%"></div></div>
+              <span class="bar-item__val">0,105464505</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Rem Bco ocho</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:12%"></div></div>
+              <span class="bar-item__val">0,065699793</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">USC nueve</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:12%"></div></div>
+              <span class="bar-item__val">0,064943071</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Bco Uno</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:8%"></div></div>
+              <span class="bar-item__val">0,041364799</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Rem Bco seis</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:6%"></div></div>
+              <span class="bar-item__val">0,03298232</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Banco dos</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:4%"></div></div>
+              <span class="bar-item__val">0,019706935</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Bco tres</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:2%"></div></div>
+              <span class="bar-item__val">0,006566865</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">$ Bco Uno</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:0.5%"></div></div>
+              <span class="bar-item__val">3,36197E-05</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">USD Rem MEP Banco uno</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:0.3%"></div></div>
+              <span class="bar-item__val">1,67096E-05</span>
+            </div>
+            <div class="bar-item">
+              <span class="bar-item__lbl">U$S Bco Cuatro</span>
+              <div class="bar-item__track"><div class="bar-item__fill" style="width:0%"></div></div>
+              <span class="bar-item__val">0</span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /row 3 -->
+
+      <!-- ─── Footer ─── -->
+      <footer class="page-footer">
+        <div class="footer-links">
+          <a class="textlink" href="#">
+            Tratamiento impositivo
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a class="textlink" href="#">
+            Acceso digital
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+              <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <p class="legal">Las inversiones en cuotas del FCI no constituyen depósitos en Banco Industrial S.A., a los fines de la Ley de Entidades Financieras, ni cuentan con ninguna de las garantías que tales depósitos a la vista o a plazo puedan gozar de acuerdo a la legislación y reglamentación aplicables en materia de depósitos en entidades financieras. Asimismo, Banco Industrial S.A. se encuentra impedido por normas del BCRA de asumir, tácita o expresamente, compromiso alguno en cuanto al mantenimiento, en cualquier momento, del valor de capital invertido, al rendimiento, al valor de rescate de las cuotapartes o al otorgamiento de liquidez a tal fin.</p>
+      </footer>
+
+    </div><!-- /content -->
+  </div><!-- /page -->
+
+  <script>
+    // ─── Sticky navbar ───
+    const stickyNav = document.getElementById('sticky-nav');
+    const hdr = document.querySelector('.hdr');
+    window.addEventListener('scroll', () => {
+      stickyNav.classList.toggle('is-visible', hdr.getBoundingClientRect().bottom < 0);
+    }, { passive: true });
+
+    // ─── Line chart animation ───
+    const chartLine = document.getElementById('chart-line');
+    if (chartLine) {
+      const len = chartLine.getTotalLength();
+      chartLine.style.strokeDasharray = len;
+      chartLine.style.strokeDashoffset = len;
+
+      new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            chartLine.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            chartLine.style.strokeDashoffset = '0';
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 }).observe(chartLine.closest('.card'));
+    }
+
+    // ─── Donut animation ───
+    const donutSegs = document.querySelectorAll('.donut-seg');
+    if (donutSegs.length) {
+      new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            donutSegs.forEach((seg, i) => {
+              setTimeout(() => {
+                seg.style.strokeDasharray = seg.dataset.dash;
+              }, i * 120);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 }).observe(donutSegs[0].closest('.card'));
+    }
+
+    // ─── Line chart interaction ───
+    (function () {
+      const chartPoints = [
+        {x: 46,  y: 281, month: "mar", year: "2025", value: "0,2"},
+        {x: 87,  y: 264, month: "abr", year: "2025", value: "1,1"},
+        {x: 128, y: 250, month: "may", year: "2025", value: "1,9"},
+        {x: 169, y: 224, month: "jun", year: "2025", value: "3,3"},
+        {x: 210, y: 220, month: "jul", year: "2025", value: "3,5"},
+        {x: 251, y: 207, month: "ago", year: "2025", value: "4,3"},
+        {x: 292, y: 206, month: "sep", year: "2025", value: "4,3"},
+        {x: 333, y: 203, month: "oct", year: "2025", value: "4,5"},
+        {x: 374, y: 184, month: "nov", year: "2025", value: "5,5"},
+        {x: 415, y: 157, month: "dic", year: "2025", value: "7,0"},
+        {x: 456, y: 100, month: "ene", year: "2026", value: "10,1"},
+        {x: 497, y:  76, month: "feb", year: "2026", value: "11,4"},
+        {x: 538, y:  30, month: "mar", year: "2026", value: "13,9"},
+      ];
+
+      const svg        = document.getElementById('evolucion-svg');
+      const tooltip    = document.getElementById('chart-tooltip');
+      const vline      = document.getElementById('chart-vline');
+      const activeRing = document.getElementById('chart-active-ring');
+      const activeDot  = document.getElementById('chart-active-dot');
+      const hitArea    = document.getElementById('chart-hit');
+
+      function getSVGCoords(evt) {
+        const pt = svg.createSVGPoint();
+        const src = evt.touches ? evt.touches[0] : evt;
+        pt.x = src.clientX;
+        pt.y = src.clientY;
+        return pt.matrixTransform(svg.getScreenCTM().inverse());
+      }
+
+      function nearest(svgX) {
+        return chartPoints.reduce((best, p) =>
+          Math.abs(p.x - svgX) < Math.abs(best.x - svgX) ? p : best
+        );
+      }
+
+      function showPoint(p) {
+        const pt = svg.createSVGPoint();
+        pt.x = p.x; pt.y = p.y;
+        const screen = pt.matrixTransform(svg.getScreenCTM());
+        const box = svg.closest('.line-chart-box').getBoundingClientRect();
+
+        tooltip.querySelector('.chart-tooltip__value').textContent = p.value;
+        tooltip.querySelector('.chart-tooltip__date').textContent  = p.month + ' ' + p.year;
+
+        // clamp so tooltip doesn't overflow
+        let left = screen.x - box.left;
+        left = Math.max(40, Math.min(box.width - 40, left));
+        tooltip.style.left = left + 'px';
+        tooltip.style.top  = (screen.y - box.top) + 'px';
+        tooltip.classList.add('is-visible');
+
+        vline.setAttribute('x1', p.x); vline.setAttribute('x2', p.x);
+        vline.setAttribute('opacity', '1');
+        activeRing.setAttribute('cx', p.x); activeRing.setAttribute('cy', p.y);
+        activeRing.setAttribute('opacity', '1');
+        activeDot.setAttribute('cx', p.x);  activeDot.setAttribute('cy', p.y);
+        activeDot.setAttribute('opacity', '1');
+      }
+
+      function hidePoint() {
+        tooltip.classList.remove('is-visible');
+        vline.setAttribute('opacity', '0');
+        activeRing.setAttribute('opacity', '0');
+        activeDot.setAttribute('opacity', '0');
+      }
+
+      // Desktop hover
+      hitArea.addEventListener('mousemove', e => showPoint(nearest(getSVGCoords(e).x)));
+      hitArea.addEventListener('mouseleave', hidePoint);
+
+      // Mobile tap
+      let tapping = false;
+      hitArea.addEventListener('touchstart', e => {
+        tapping = true;
+        showPoint(nearest(getSVGCoords(e).x));
+        e.preventDefault();
+      }, { passive: false });
+      hitArea.addEventListener('touchend', e => { tapping = false; e.preventDefault(); }, { passive: false });
+      document.addEventListener('touchstart', e => {
+        if (!svg.contains(e.target)) hidePoint();
+      });
+    })();
+
+    // ─── Bar chart animation ───
+    const barFills = document.querySelectorAll('.bar-item__fill');
+    if (barFills.length) {
+      barFills.forEach(fill => {
+        fill.dataset.targetWidth = fill.style.width;
+        fill.style.width = '0';
+      });
+
+      new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            barFills.forEach((fill, i) => {
+              setTimeout(() => {
+                fill.style.transition = 'width 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                fill.style.width = fill.dataset.targetWidth;
+              }, i * 60);
+            });
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 }).observe(barFills[0].closest('.card'));
+    }
+  </script>
+</body>
+</html>
